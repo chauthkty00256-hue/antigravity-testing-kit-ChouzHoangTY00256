@@ -40,7 +40,8 @@ Nếu dự án có sẵn `AI_EVIDENCE.md` ở root thì điền trực tiếp th
   4. **Giai đoạn 4:** Sinh & giải thích file YAML GitHub Actions CI/CD (các Job, `smoke` gate, Chrome Headless, tách Surefire report & upload Artifacts).
   5. **Giai đoạn 5:** AI Code Review, quyết định tiếp thu & đối soát đầy đủ các Bug thật phát hiện được so với `BUSINESS_RULES.md` (kèm tên file & dòng lỗi chính xác trong `src/main/`).
 
-### Bước 4: Cập nhật Bảng Bảo Vệ 4 Cột & Kiểm tra bàn giao
+### Bước 4: Cập nhật Bảng Bảo Vệ 4 Cột, `README.md`, Dọn Screenshots & Kiểm tra bàn giao
 1. Xác nhận `testcase.md` đã cập nhật đúng trạng thái `Pass` / `Fail` thực tế cho mọi TC và có **Bảng Tổng Hợp Trình Bày / Bảo Vệ 4 cột (`JUnit | TestNG | Selenium`)** ở cuối file.
-2. Xác nhận mọi bug thật đã được ghi chuẩn trong `docs/BUG_REPORTS.md`.
-3. Trả về checklist kiểm tra cuối cùng trước khi người dùng commit/push GitHub hoặc nén file `.zip` nộp bài.
+2. Xác nhận mọi bug thật đã được ghi chuẩn trong `docs/BUG_REPORTS.md` (trỏ đúng tên file ảnh lỗi mới nhất trong `screenshots/`).
+3. Kiểm tra `screenshots/` không còn ảnh debug cũ thừa; nếu dự án chưa có `README.md` tóm tắt ở root thì đề xuất/tạo `README.md` ngắn gọn kèm lệnh chạy 3 bộ test và link tài liệu.
+4. Trả về checklist kiểm tra cuối cùng + lệnh push GitHub & nén `.zip` sạch (loại bỏ `.git/`, `target/`, `tomcat.*/`).

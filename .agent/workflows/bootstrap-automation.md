@@ -6,7 +6,7 @@ skills:
   - flaky-and-locator-healer
 ---
 
-> **BẮT BUỘC (MANDATORY SKILL):** Bạn PHẢI nạp và đọc kỹ `.agent/skills/automation-framework-blueprint/SKILL.md`, `.agent/skills/automation-framework-blueprint/references/sample-architecture.md`, `.agent/rules/automation_rules.md` và `.agent/rules/locator_strategy.md` trước khi thực hiện.
+> **BẮT BUỘC (MANDATORY SKILL):** Bạn PHẢI nạp và đọc kỹ `.agent/skills/automation-framework-blueprint/SKILL.md`, `.agent/skills/automation-framework-blueprint/references/sample-architecture.md`, `.agent/skills/automation-framework-blueprint/references/ci-cd-and-reporting-templates.md`, `.agent/rules/automation_rules.md` và `.agent/rules/locator_strategy.md` trước khi thực hiện.
 
 # Quy Trình Khởi Tạo Automation Testing Khi Có Source Code (`/bootstrap-automation`)
 
@@ -32,7 +32,7 @@ skills:
 - Tạo các lớp nền (`BasePage`, `DriverManager`, `BaseUiTest`, `DataGenerator`, `ScreenshotListener`, `ExcelReportListener`, `testng.xml`, `.github/workflows/test.yml`).
 - Chuyển đổi các ca `P1` từ `docs/TEST_CASES.md` sang mã nguồn kiểm thử, gắn `@DisplayName` / `description` chứa đúng `TC_<MODULE>_<XX>`.
 
-### Bước 4: Thực thi, Self-Fix (tối đa 3 vòng) & Bàn giao
-- Biên dịch & chạy Unit Test (`mvn -B test`) + UI Test (headed debug rồi headless `mvn -B test -Pe2e-testng -Dheadless=true`).
-- Nếu có test FAIL: dùng skill `flaky-and-locator-healer` đọc log + `screenshots/FAILED_*.png` để tự sửa lỗi script (tối đa 3 vòng); nếu là lỗi thật của ứng dụng → giữ nguyên Fail và dùng `/log-bug`.
-- Xác nhận PASS ổn định 2 lần liên tiếp, dọn file debug tạm và cập nhật cột `Trạng thái` trong `docs/TEST_CASES.md`.
+### Bước 4: Thực thi, Self-Fix (tối đa 3 vòng), Dọn Screenshots & Bàn giao
+- Biên dịch & chạy cuốn chiếu: Unit Test (`mvn -B test -Pjunit`) → TestNG Smoke & Full (`mvn -B test -Ptestng -Dgroups=smoke`, `mvn -B test -Ptestng`) → UI Test (trên Windows 11 hỗ trợ `mvn -B test -Pselenium -Dbrowser=edge`, trên Linux/CI chạy `-Dheadless=true`).
+- Nếu có test FAIL: dùng skill `flaky-and-locator-healer` đọc log + `screenshots/FAILED_*.png` để tự sửa lỗi script (tối đa 3 vòng); nếu là lỗi thật của ứng dụng (`src/main/`) → **không sửa code DEV, không sửa assertion để ép Pass**, giữ nguyên Fail và dùng `/log-bug`.
+- Trước khi chốt bàn giao: dọn sạch ảnh debug cũ trong `screenshots/` rồi chạy lại 1 lượt sạch để `screenshots/` chỉ chứa đúng ảnh khớp với bộ UI test hiện tại, và cập nhật trạng thái (`Pass` / `Fail`) vào `docs/TEST_CASES.md` & `testcase.md`.

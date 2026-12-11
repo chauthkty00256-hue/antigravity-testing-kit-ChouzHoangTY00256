@@ -8,15 +8,17 @@ description: >-
 
 # Kỹ Năng Định Hướng & Triển Khai Automation Testing (Automation Framework Blueprint)
 
-> Đọc chi tiết cấu trúc thư mục, Maven profiles (`unit-junit5` / `e2e-testng`), Listeners và CI/CD mẫu tại [sample-architecture.md](./references/sample-architecture.md) trước khi sinh mã nguồn framework.
+> Đọc chi tiết cấu trúc thư mục, Maven profiles (`junit` / `testng` / `selenium`), Listeners tại [sample-architecture.md](./references/sample-architecture.md) và mẫu code `DriverManager` (Edge fallback Windows 11), `clickAndWaitForReload`, Báo cáo 3 lớp & CI 3 Job tại [ci-cd-and-reporting-templates.md](./references/ci-cd-and-reporting-templates.md) trước khi sinh mã nguồn framework.
 
-## Quy trình 6 bước triển khai khi dự án có Source Code
+## Quy trình 6 bước triển khai cho mọi dự án Web khi có Source Code
 
-### Bước 1: Context & Khảo sát Stack thực tế
-1. Kiểm tra công nghệ dự án mới (`pom.xml`, `build.gradle`, `package.json`, `pyproject.toml`...):
-   - **Java (Maven/Gradle — Stack mặc định SOF309):** `JUnit 5 + Mockito` (Unit/Integ) + `Selenium 4 + TestNG POM` (UI) + `ScreenshotListener` + `ExcelReportListener`.
-   - **TypeScript / JS (nếu dự án dùng Node/React/Next):** Giữ nguyên kiến trúc 2 tầng + POM + Data isolation + CI Headless, ánh xạ sang `Vitest/Jest` + `Playwright Test POM`.
-2. Đọc `docs/SPECIFICATIONS.md` và `docs/TEST_CASES.md` để lọc danh sách ca tầng `Unit`, `Integ`, `API`, `UI` theo thứ tự ưu tiên `P1 (smoke)` → `P2 (regression)`.
+### Bước 1: Context & Khảo sát Stack thực tế (Đa nền tảng Web)
+1. Kiểm tra công nghệ dự án mới (`pom.xml`, `build.gradle`, `package.json`, `requirements.txt`, `pyproject.toml`...):
+   - **Java Web (Servlet/JSP, Spring Boot — Maven/Gradle):** `JUnit 5 + Mockito` (Unit Service) + `TestNG + Mockito` (Servlet/Controller & `smoke`) + `Selenium 4 POM` (UI) + `ExtentReports` + `ExcelReport` + `Screenshot`.
+   - **Frontend / Fullstack JS-TS (React, Next.js, Vue, Node/Express):** Giữ nguyên kiến trúc 3 tầng + POM + Data isolation + CI Headless, ánh xạ sang `Vitest/Jest` (Unit/API) + `Playwright Test POM` (UI + HTML Report + trace/screenshot).
+   - **Python Web (Django, FastAPI, Flask):** Ánh xạ sang `pytest` (Unit/API) + `Playwright/Selenium POM` (UI + pytest-html/Allure).
+2. Kiểm tra quy định dự án: nếu là bài/dự án kiểm thử độc lập (**cấm sửa `src/main/`**), tuyệt đối chỉ viết file trong `src/test/`, `docs/`, `.github/workflows/`, `testcase.md`.
+3. Đọc `docs/SPECIFICATIONS.md` và `docs/TEST_CASES.md` để lọc danh sách ca tầng `Unit`, `Integ`, `API`, `UI` theo thứ tự ưu tiên `P1 (smoke)` → `P2 (regression)`.
 
 ### Bước 2: Recon — Điều tra mã nguồn & DOM thật (KHÔNG đoán mò)
 1. Trích xuất danh sách Endpoint/Route thật từ Controller/Servlet/Router.
