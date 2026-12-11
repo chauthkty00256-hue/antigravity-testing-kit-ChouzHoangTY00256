@@ -30,14 +30,15 @@ D:\Testing_kit\
 │   │   │   ├── SKILL.md                       # Quy trình 6 bước dựng khung Automation khi có source code
 │   │   │   └── references/sample-architecture.md  # Kiến trúc chi tiết kế thừa từ SOF309
 │   │   └── flaky-and-locator-healer/SKILL.md  # Chẩn đoán Flaky Test & chữa Locator hỏng từ DOM thật
-│   └── workflows/                             # 7 Slash Commands thực thi step-by-step
+│   └── workflows/                             # 8 Slash Commands thực thi step-by-step
 │       ├── analyze-docs.md                    # /analyze-docs
 │       ├── create-test-plan.md                # /create-test-plan
 │       ├── generate-test-cases.md             # /generate-test-cases (Mode QUICK)
 │       ├── generate-test-cases-rbt.md         # /generate-test-cases-rbt (Mode FULL RBT 6 bước)
 │       ├── generate-test-data.md              # /generate-test-data
 │       ├── log-bug.md                         # /log-bug
-│       └── bootstrap-automation.md            # /bootstrap-automation
+│       ├── bootstrap-automation.md            # /bootstrap-automation
+│       └── generate-ai-evidence.md            # /generate-ai-evidence (AI_EVIDENCE.md + Bảng bảo vệ 4 cột)
 └── docs/
     └── requirements/                          # Đặt các file tài liệu đặc tả (SRS/BRD/User Story/Mockup) tại đây
 ```
@@ -55,4 +56,5 @@ D:\Testing_kit\
 | 4b | Sinh TC bài bản (dự án phức tạp) | `/generate-test-cases-rbt` | Quy trình AI-RBT 6 bước có checkpoint Q&A & Traceability |
 | 5 | Sinh bộ dữ liệu kiểm thử | `/generate-test-data` | Bảng dữ liệu nền / JSON mock / `@CsvSource` / `@DataProvider` |
 | 6 | Ghi nhận lỗi phát hiện | `/log-bug` | `docs/BUG_REPORTS.md` (`BUG_<MODULE>_<XX>`) |
-| 7 | Triển khai Automation (khi có code) | `/bootstrap-automation` | Unit Test (JUnit 5), Selenium POM + TestNG, Listeners, GitHub Actions CI |
+| 7 | Triển khai Automation (khi có code) | `/bootstrap-automation` | Unit Test (JUnit 5), Selenium POM + TestNG, Extent/Excel Report, CI/CD |
+| 8 | Hoàn thiện hồ sơ AI & Bảo vệ | `/generate-ai-evidence` | `AI_EVIDENCE.md` (Y2 + 5 giai đoạn AI Y6 + Code Review) & Bảng bảo vệ 4 cột |

@@ -9,8 +9,9 @@
 - Toàn bộ phân tích, giải thích, tài liệu kiểm thử (`SPECIFICATIONS.md`, `TEST_PLAN.md`, `TEST_CASES.md`, `BUG_REPORTS.md`) và báo cáo kết quả viết bằng **Tiếng Việt** rõ ràng, ngắn gọn, có căn cứ trực tiếp.
 - Tên biến, hàm, class, file mã nguồn Automation đặt bằng **Tiếng Anh** chuẩn convention; giữ nguyên thuật ngữ QA/Dev chuyên ngành (`POM`, `EP`, `BVA`, `DT`, `ST`, `EG`, `SEC`, `RBAC`, `Smoke`, `Regression`, `Locator`, `Endpoint`).
 
-## 2. An Toàn Dữ Liệu & Bảo Vệ Git (CRITICAL)
+## 2. An Toàn Dữ Liệu, Bảo Vệ Mã Nguồn DEV & Git (CRITICAL)
 - **CẤM tự ý thay đổi trạng thái Git:** Tuyệt đối KHÔNG tự chạy `git pull`, `git checkout`, `git merge`, `git rebase`, `git reset` làm ghi đè code local. Chỉ được phép chạy các lệnh read-only (`git status`, `git diff`, `git log`).
+- **CẤM sửa mã nguồn DEV (`src/main/`) trong dự án kiểm thử độc lập:** Nếu đề bài/dự án yêu cầu chỉ viết Test và Tài liệu, tuyệt đối KHÔNG chỉnh sửa bất kỳ file nào trong `src/main/`. Khi phát hiện lỗi thật của ứng dụng → giữ nguyên kết quả `Fail` trung thực, không sửa assertion để ép Pass, và ghi nhận vào `docs/BUG_REPORTS.md`.
 - **CẤM lệnh phá hủy không xin phép:** Không chạy `DROP TABLE`, `DELETE` diện rộng, `rm -rf`, `Remove-Item -Recurse -Force` lên mã nguồn/dữ liệu dự án khi chưa có sự đồng ý rõ ràng từ người dùng.
 - **Bảo mật thông tin nhạy cảm:** CẤM in mật khẩu thật, API Key, Token, Connection String ra chat và CẤM commit credentials lên repository.
 
@@ -50,8 +51,9 @@
 ### Workflows / Slash Commands (`.agent/workflows/`)
 - `/analyze-docs` — Quét & phân tích tài liệu đặc tả → `docs/SPECIFICATIONS.md` + `AMB-XX` + `R-xx`
 - `/create-test-plan` — Lập Kế hoạch kiểm thử tổng thể → `docs/TEST_PLAN.md`
-- `/generate-test-cases` — Sinh nhanh Test Case theo module (Mode `QUICK`) → `docs/TEST_CASES.md`
+- `/generate-test-cases` — Sinh nhanh Test Case theo module (Mode `QUICK`) → `docs/TEST_CASES.md` (và đồng bộ `testcase.md` nếu dự án yêu cầu)
 - `/generate-test-cases-rbt` — Quy trình AI-RBT 6 bước có checkpoint Q&A & Traceability (Mode `FULL RBT`)
 - `/generate-test-data` — Sinh bộ dữ liệu test có cấu trúc (JSON/CSV/`@CsvSource`/`@DataProvider`)
 - `/log-bug` — Ghi nhận & chuẩn hóa Bug Report → `docs/BUG_REPORTS.md`
 - `/bootstrap-automation` — Dựng khung & triển khai Automation Testing khi đã có source code
+- `/generate-ai-evidence` — Tổng hợp `AI_EVIDENCE.md` (Test Plan ngắn gọn Y2 + Minh chứng 5 giai đoạn AI Y6 + AI Code Review) & Bảng bảo vệ 4 cột

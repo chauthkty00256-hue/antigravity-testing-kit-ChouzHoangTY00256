@@ -12,7 +12,7 @@ Kết hợp chuẩn **Page Object Model & Self-Fix (Anh Tester)** với kiến t
   1. **`pages/` (`BasePage` + `<Feature>Page`):** Khai báo `private static final By` locator và các phương thức thao tác UI. **KHÔNG đặt assertion nghiệp vụ trong Page class.**
   2. **`tests/` (`BaseUiTest` + `<Feature>Test`):** Chứa kịch bản kiểm thử, `@DataProvider`, và assertion đối chiếu trực tiếp với `TC_<MODULE>_<XX>`.
   3. **`utils/` (`DriverManager`, `DataGenerator`):** Quản lý `ThreadLocal<WebDriver>` tập trung và sinh dữ liệu test động, unique, traceable.
-  4. **`listeners/` (`ScreenshotListener`, `ExcelReportListener`):** Tự động ghi log vòng đời `[START]/[PASS]/[FAIL]/[SKIP]`, chụp ảnh lỗi vào `screenshots/` và xuất báo cáo `.xlsx` vào `reports/`.
+  4. **`listeners/` (`ScreenshotListener` / `SeleniumReportExtension`, `TestNGReportListener`, `ExcelReportListener`):** Tự động ghi log vòng đời `[START]/[PASS]/[FAIL]/[SKIP]`, chụp ảnh vào `screenshots/`, xuất **Extent Report HTML** (`reports/extent-*.html` khi dự án có `extentreports`) và **Excel `.xlsx`** (`reports/*.xlsx`).
 
 ## 2. Quy ước đặt tên Code
 - **Java (Stack mặc định SOF309):**
@@ -26,10 +26,11 @@ Kết hợp chuẩn **Page Object Model & Self-Fix (Anh Tester)** với kiến t
 ## 3. Chiến lược Wait & Thiết lập Browser
 - **NGHIÊM CẤM `Thread.sleep()` / `waitForTimeout()`** trong mọi trường hợp.
 - Bắt buộc dùng **`WebDriverWait` + `ExpectedConditions`** cho tương tác UI (`visibilityOfElementLocated`, `elementToBeClickable`, `urlContains`, `textToBePresentInElementLocated`) và **`FluentWait`** để chờ server local khởi động sẵn sàng.
-- **Viewport & Chế độ chạy:**
-  - Debug local: mở Chrome thật (`-Dheadless=false`) với desktop viewport cố định (`1440x900` hoặc `1920x1080`).
-  - CI/CD & chạy hồi quy sau khi đã PASS trên GUI: mặc định Chrome Headless (`--headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu`).
-  - Luôn tắt trình quản lý mật khẩu của Chrome (`credentials_enable_service=false`, `profile.password_manager_enabled=false`, `--disable-save-password-bubble`) để không chiếm focus làm rỗng `sendKeys()`.
+- **Viewport & Chế độ chạy & Hỗ trợ đa trình duyệt (Windows 11 Safe):**
+  - Debug local: mở trình duyệt thật (`-Dheadless=false`) với desktop viewport cố định (`1440x900` hoặc `1920x1080`).
+  - Hỗ trợ cả **Chrome** (mặc định, dùng trên CI Linux `ubuntu-latest`) và **Microsoft Edge** (`-Dbrowser=edge`) trong `DriverManager`. Khi `-Dbrowser=edge` được chọn trên Windows 11 (tránh lỗi `CreateProcess error=4551` của Windows Smart App Control chặn `chromedriver.exe` chưa ký số), `DriverManager` tự động ưu tiên tìm `msedgedriver.exe` đã ký số trong `%USERPROFILE%\.cache\selenium\msedgedriver\` nếu chưa truyền `-Dwebdriver.edge.driver=...`.
+  - CI/CD & chạy hồi quy sau khi đã PASS trên GUI: mặc định Headless (`--headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu`).
+  - Luôn tắt trình quản lý mật khẩu của trình duyệt (`credentials_enable_service=false`, `profile.password_manager_enabled=false`, `--disable-save-password-bubble`) để không chiếm focus làm rỗng `sendKeys()`.
 
 ## 4. Cô lập dữ liệu & Tính độc lập của Test
 - Mỗi test method phải **độc lập hoàn toàn**, không phụ thuộc thứ tự chạy test khác.

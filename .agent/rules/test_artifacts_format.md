@@ -75,3 +75,19 @@ Mỗi phân hệ nằm trong một mục `## <STT>. <TÊN PHÂN HỆ> (<N> CA)` 
 - **Bằng chứng:** `screenshots/FAILED_...png` / log / HTTP response
 - **Ghi chú kỹ thuật (nếu có):** File/dòng code hoặc nguyên nhân nghi ngờ
 ```
+
+---
+
+## 4. Quy chuẩn đồng bộ `testcase.md` & Bảng Bảo Vệ 4 Cột (Khi dự án yêu cầu)
+Nếu dự án có sẵn khung `testcase.md` ở thư mục gốc (chia theo 3 công cụ **JUnit 5 | TestNG | Selenium**):
+1. Giữ nguyên cấu trúc phần đầu/cột của khung `testcase.md` dự án, đồng bộ đầy đủ các ca tự động đã viết kèm cột `Trạng thái` thực tế (`Pass` / `Fail` theo kết quả chạy thật, gắn `🔶` với ca bắt bug thật của DEV).
+2. Bổ sung **Bảng Tổng Hợp Trình Bày / Bảo Vệ 4 cột** ở cuối `testcase.md`:
+
+```markdown
+| Báo cáo / Trình bày | JUnit 5 | TestNG | Selenium 4 |
+| :--- | :--- | :--- | :--- |
+| **Testcase** | Số lượng/danh sách TC trong `testcase.md` | Số lượng/danh sách TC (ghi rõ số `smoke`) | Số lượng/danh sách TC UI (Register, Login, CRUD) |
+| **Các class đã code** | `*ServiceTest.java` | `*ServletTestNG.java` + `testng.xml` | `*Page.java` + `*SeleniumTest.java` |
+| **Kết quả & Report** | Kết quả `mvn test -Pjunit` + Surefire Report | Kết quả `mvn test -Ptestng` (`smoke` & full) + TestNG/Extent/Excel Report | Kết quả `mvn test -Pselenium` + Extent/Excel Report & Screenshot |
+```
+
