@@ -1,37 +1,39 @@
 ---
-description: Quét và phân tích toàn bộ tài liệu đặc tả (SRS/BRD/User Story) trong workspace để chuẩn hóa thành docs/SPECIFICATIONS.md, danh sách điểm mơ hồ và bảng rủi ro sơ bộ.
+description: Quét và phân tích toàn bộ tài liệu đặc tả (SRS/BRD/User Story/Jira/Mockup) trong workspace để xuất docs/SPECIFICATIONS.md kèm bảng điểm mơ hồ (AMB-XX) và rủi ro sơ bộ (R-xx) — KHÔNG sinh test cases.
+skills:
+  - requirement-analysis
 ---
+
+> **BẮT BUỘC (MANDATORY SKILL):** Bạn PHẢI nạp và đọc kỹ `.agent/skills/requirement-analysis/SKILL.md` cùng `.agent/rules/qa_core_standards.md` trước khi thực hiện.
 
 # Quy Trình Quét & Phân Tích Tài Liệu Đặc Tả (`/analyze-docs`)
 
-Kích hoạt skill `requirement-analysis` và tuân thủ tuyệt đối các quy tắc trong `.agent/rules/qa-core-standards.md`.
+## Nguyên tắc thực thi
+- Toàn bộ kết quả viết bằng **Tiếng Việt**.
+- **KHÔNG sinh Test Cases** ở bước này — tập trung 100% vào hiểu sâu yêu cầu, chuẩn hóa đặc tả và phát hiện điểm mơ hồ (`AMB-XX`) / rủi ro (`R-xx`).
+- **Tuyệt đối không tự bịa nghiệp vụ** cho các chi tiết tài liệu chưa quy định.
 
 ## Các bước thực hiện
 
-### Bước 1: Quét tài liệu trong workspace
-- Tìm toàn bộ file tài liệu đặc tả/yêu cầu trong `docs/requirements/` (và thư mục gốc dự án, loại trừ `.agent/`, `.git/`, `README.md` của bộ kit).
-- Liệt kê rõ danh sách file đã phát hiện và định dạng từng file.
-- Nếu chưa tìm thấy file đặc tả nào, dừng lại và hướng dẫn người dùng đặt file tài liệu (`.md`, `.txt`, `.pdf`, `.docx`...) vào `docs/requirements/` rồi chạy lại `/analyze-docs`.
+### Bước 1: Quét & Kiểm kê tài liệu đầu vào
+- Quét toàn bộ file trong `docs/requirements/` (và thư mục gốc dự án, trừ `.agent/`, `.git/`, `GEMINI.md`, `README.md`, `TIPS_QUOTA.md`).
+- Liệt kê rõ danh sách file, định dạng và hình ảnh mockup/wireframe (nếu có).
+- Nếu chưa tìm thấy file tài liệu nào, dừng lại và hướng dẫn người dùng thả file đặc tả vào `docs/requirements/` rồi gọi lại `/analyze-docs`.
 
-### Bước 2: Đọc kỹ & Trích xuất thông tin nghiệp vụ
-- Đọc toàn bộ nội dung từng tài liệu đã tìm thấy (không bỏ sót bảng biểu, ràng buộc biên, ghi chú nhỏ).
-- Trích xuất có cấu trúc:
-  1. **Tổng quan dự án & Hệ thống vai trò (Roles / RBAC)**
-  2. **Danh sách phân hệ / Module** kèm mã viết tắt chuẩn `<MODULE>` (VD: `AUTH`, `REG`, `ACC`, `BOOK`, `CRUD`...)
-  3. **Quy tắc nghiệp vụ (`BR-x.y`)** kèm **Bảng trường dữ liệu & Validation** (bắt buộc, kiểu, biên min/max, regex, thông báo lỗi đúng theo tài liệu)
-  4. **Vòng đời & Chuyển trạng thái (State Transitions)** của các thực thể chính
+### Bước 2: Đọc hiểu & Trích xuất cấu trúc nghiệp vụ
+- Trích xuất đầy đủ từ các tài liệu đã đọc:
+  1. **Tổng quan dự án & Ma trận vai trò (Roles / RBAC)**
+  2. **Danh sách Phân hệ / Module** kèm mã viết tắt `<MODULE>` (`AUTH`, `REG`, `ACC`, `BOOK`, `CRUD`...) và Dependencies
+  3. **Quy tắc nghiệp vụ (`BR-x.y`)** kèm **Bảng đặc tả trường dữ liệu & Validation** (Kiểu UI, Bắt buộc, Biên min/max/regex, Thông báo lỗi đúng theo tài liệu)
+  4. **Ma trận chuyển trạng thái (State Transitions)** của các thực thể chính
   5. **Yêu cầu phi chức năng (`NFR-xx`)** (bảo mật, rate limit, session, hiệu năng, tích hợp ngoài)
   6. **Dữ liệu nền mẫu** (nếu tài liệu có cung cấp)
 
-### Bước 3: Phát hiện điểm mơ hồ & Rủi ro sơ bộ
-- Liệt kê toàn bộ điểm thiếu, mâu thuẫn hoặc chưa rõ giá trị biên / thông báo lỗi dưới nhãn **`[CẦN LÀM RÕ]`** kèm câu hỏi cụ thể cho BA/Dev.
-- Xác định các rủi ro kiểm thử ban đầu và đánh mã **`R-01`, `R-02`, ...** (mức độ `Cao` / `Trung bình` / `Thấp`).
-- **Tuyệt đối không tự bịa nghiệp vụ** cho các phần còn thiếu.
+### Bước 3: Phát hiện Điểm mơ hồ (`AMB-XX`) & Rủi ro sơ bộ (`R-xx`)
+- Đối chiếu chéo giữa văn bản và mockup (nếu có), tìm từ khóa mơ hồ, thiếu biên, thiếu thông báo lỗi, thiếu quy tắc phân quyền.
+- Lập **Bảng `AMB-XX`** (`Mã | Chủ đề | Câu hỏi làm rõ cho BA/PO/Dev | Tác động | Mức độ 🔴/🟡/🟢`).
+- Lập **Bảng `R-xx`** (`Mã rủi ro | Mô tả rủi ro | Mức độ | Biện pháp giảm thiểu`).
 
 ### Bước 4: Xuất `docs/SPECIFICATIONS.md` & Báo cáo tóm tắt
-- Tạo hoặc cập nhật file `docs/SPECIFICATIONS.md` đầy đủ, rõ ràng, dễ tra cứu.
-- Trả về tóm tắt gồm:
-  - Số lượng tài liệu đã đọc, danh sách Module & mã `<MODULE>` đề xuất
-  - Tổng số `BR` / `NFR` đã trích xuất
-  - Danh sách câu hỏi `[CẦN LÀM RÕ]` và rủi ro `R-xx` cần lưu ý
-  - Gợi ý bước tiếp theo: chạy `/create-test-plan` hoặc `/generate-test-cases <MODULE>`.
+- Ghi kết quả hoàn chỉnh vào `docs/SPECIFICATIONS.md`.
+- Tóm tắt nhanh: số tài liệu đã đọc, danh sách Module & mã `<MODULE>`, số `BR/NFR`, số `AMB-XX` (ưu tiên `🔴 High`), số `R-xx`, và gợi ý bước kế tiếp (`/create-test-plan`, `/generate-test-cases <MODULE>` hoặc `/generate-test-cases-rbt`).

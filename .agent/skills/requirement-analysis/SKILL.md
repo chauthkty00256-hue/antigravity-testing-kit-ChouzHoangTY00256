@@ -1,46 +1,55 @@
 ---
 name: requirement-analysis
 description: >-
-  Phân tích tài liệu đặc tả yêu cầu (SRS, BRD, User Story, API spec, Wireframe) trong workspace để trích xuất
-  vai trò (RBAC), quy tắc nghiệp vụ (BR/NFR), ràng buộc dữ liệu, sơ đồ trạng thái, điểm mơ hồ và rủi ro kiểm thử,
-  chuẩn hóa thành docs/SPECIFICATIONS.md. Sử dụng khi bắt đầu dự án mới, có tài liệu yêu cầu mới hoặc khi đặc tả thay đổi.
+  Phân tích tài liệu đặc tả yêu cầu (SRS, BRD, User Story, Jira ticket, API spec, Wireframe/Mockup) trong workspace
+  để trích xuất vai trò (RBAC), quy tắc nghiệp vụ (BR/NFR), đặc tả trường dữ liệu, sơ đồ trạng thái, dependencies,
+  điểm mơ hồ (AMB-XX kèm mức độ rủi ro) và rủi ro sơ bộ (R-xx), chuẩn hóa thành docs/SPECIFICATIONS.md.
+  KHÔNG sinh test cases trong kỹ năng này. Sử dụng khi bắt đầu dự án mới hoặc khi tài liệu yêu cầu thay đổi.
 ---
 
 # Kỹ Năng Phân Tích Tài Liệu Đặc Tả (Requirement Analysis)
 
 ## Mục tiêu
-Chuyển đổi các tài liệu yêu cầu thô (SRS/BRD/User Story/Ghi chú nghiệp vụ) thành một bản đặc tả kiểm thử chuẩn hóa (`docs/SPECIFICATIONS.md`) làm nguồn sự thật (Source of Truth) cho toàn bộ giai đoạn lập Test Plan, thiết kế Test Case và Automation sau này.
+Biến tài liệu yêu cầu đầu vào (SRS, BRD, User Story, Jira export, Mockup) thành bản đặc tả kiểm thử chuẩn hóa **`docs/SPECIFICATIONS.md`** làm nguồn sự thật duy nhất (Source of Truth) — đồng thời phát hiện sớm các điểm mơ hồ (`AMB-XX`) và rủi ro (`R-xx`) trước khi thiết kế Test Plan & Test Cases.
 
-## Quy trình thực hiện
+> **Ràng buộc:** Kỹ năng này chỉ tập trung hiểu, phân rã, chuẩn hóa đặc tả và phát hiện lỗ hổng yêu cầu — **KHÔNG sinh Test Cases**.
 
-### Bước 1: Kiểm kê tài liệu đầu vào
+## Quy trình thực hiện 6 bước
+
+### Bước 1: Kiểm kê & Đọc hiểu tài liệu đầu vào
 1. Quét toàn bộ file trong `docs/requirements/` (và thư mục gốc nếu người dùng đặt tài liệu ở đó).
-2. Liệt kê danh sách file tìm thấy (tên file, định dạng, phiên bản/ngày nếu có).
-3. Nếu một file có định dạng nhị phân khó đọc trực tiếp (`.docx`, `.pdf`, `.xlsx`, ảnh wireframe), thông báo rõ hoặc dùng công cụ đọc phù hợp — tuyệt đối không suy đoán nội dung chưa đọc được.
+2. Liệt kê rõ danh sách file tìm thấy (tên file, định dạng, phạm vi).
+3. Nếu có ảnh mockup/wireframe → đọc và đối chiếu từng màn hình với nội dung văn bản để phát hiện sự không nhất quán (inconsistency).
+4. Nếu gặp file nhị phân không đọc được trực tiếp, báo rõ cho người dùng thay vì suy đoán nội dung.
 
-### Bước 2: Trích xuất cấu trúc hệ thống & Quy tắc nghiệp vụ
-Đọc kỹ từng tài liệu và trích xuất đủ 6 nhóm thông tin sau:
+### Bước 2: Trích xuất Tổng quan, Vai trò (RBAC) & Phân rã Module
+1. **Tổng quan dự án:** Tên hệ thống, mục tiêu, nền tảng/công nghệ (nếu tài liệu có nêu), phạm vi tích hợp bên ngoài.
+2. **Ma trận Vai trò (Roles / RBAC):** Liệt kê từng vai trò (`RoleID` nếu có, tên vai trò, trang chủ mặc định, phạm vi quyền, quy tắc cô lập dữ liệu theo chi nhánh/tenant).
+3. **Danh sách Phân hệ / Module:** Ánh xạ từng phân hệ với mã `<MODULE>` viết hoa ngắn gọn (`AUTH`, `REG`, `ACC`, `SRCH`, `PROMO`, `BOOK`/`ORD`, `CRUD`, `ADM`...) và ghi rõ quan hệ phụ thuộc (Dependencies) giữa các module.
 
-1. **Tổng quan dự án & Hệ thống vai trò (Roles / RBAC Matrix):**
-   - Liệt kê từng vai trò (`RoleID` nếu có, tên vai trò, trang chủ mặc định, phạm vi quyền, giới hạn dữ liệu theo chi nhánh/tenant nếu có).
-2. **Danh sách phân hệ / Module & Mã viết tắt `<MODULE>`:**
-   - Ánh xạ từng phân hệ về mã chuẩn (`AUTH`, `REG`, `ACC`, `SRCH`, `PROMO`, `BOOK`/`ORD`, `CRUD`/`MGR`, `ADM`...).
-3. **Quy tắc nghiệp vụ chi tiết (`BR-x.y`):**
-   - Đánh mã nhất quán theo nhóm (VD: `BR-2.1A`, `BR-2.1B`, `BR-2.2A`...).
-   - Với mỗi chức năng, lập **Bảng trường dữ liệu & Validation**:
-     `| Trường | Bắt buộc | Kiểu & Ràng buộc (Min/Max/Regex/Trùng lặp) | Thông báo lỗi (theo tài liệu) |`
-   - Ghi nhận rõ thứ tự kiểm tra, giá trị mặc định, điều kiện tiên quyết và tác động lên trạng thái dữ liệu.
-4. **Vòng đời & Chuyển trạng thái (State Transitions):**
-   - Liệt kê các thực thể có trạng thái (Đơn hàng/Đặt lịch, Tài khoản, Duyệt đối tác, Khuyến mãi, Kho hàng...) kèm điều kiện chuyển hợp lệ và các chuyển đổi bị cấm.
-5. **Yêu cầu phi chức năng (`NFR-xx`):**
-   - Bảo mật (mã hóa mật khẩu, session timeout, rate limit, upload MIME/dung lượng, RBAC), hiệu năng, tương thích trình duyệt, phụ thuộc dịch vụ bên thứ ba (cổng thanh toán, SMTP, lưu trữ ảnh, bản đồ...).
-6. **Danh sách Điểm mơ hồ (`[CẦN LÀM RÕ]`) & Rủi ro sơ bộ (`R-xx`):**
-   - Chỉ ra mọi lỗ hổng đặc tả: thiếu giá trị biên, thiếu thông báo lỗi, mâu thuẫn giữa các tài liệu, thiếu quy định phân quyền hoặc xử lý ngoại lệ.
-   - Đề xuất câu hỏi cụ thể cho BA/PO/Dev để chốt trước khi bước vào kiểm thử chính thức.
+### Bước 3: Trích xuất Quy tắc nghiệp vụ (`BR-x.y`) & Đặc tả trường dữ liệu
+Với từng chức năng trong mỗi phân hệ:
+- Gắn mã quy tắc nghiệp vụ nhất quán (`BR-2.1A`, `BR-2.1B`, ...).
+- Trích xuất User Story / Acceptance Criteria (nếu tài liệu theo chuẩn Agile/Jira).
+- Lập **Bảng Đặc Tả Trường Dữ Liệu & Validation**:
+  `| Trường (Label / Field) | Loại UI / Kiểu | Bắt buộc | Ràng buộc dữ liệu (Min/Max/Regex/Trùng lặp/Mặc định) | Thông báo lỗi (đúng theo tài liệu) |`
+- Ghi rõ luồng xử lý chính (Happy Path), luồng thay thế (Alternate Paths), luồng ngoại lệ (Exception Paths) và thứ tự ưu tiên validation.
 
-### Bước 3: Xuất `docs/SPECIFICATIONS.md` và tự kiểm tra
-1. Ghi kết quả vào `docs/SPECIFICATIONS.md` theo cấu trúc chuẩn của dự án mẫu.
-2. **Checklist tự kiểm tra trước khi hoàn tất:**
-   - [ ] Mọi con số, giới hạn biên, tên vai trò, thông báo lỗi đều có nguồn trích dẫn từ tài liệu đầu vào.
-   - [ ] Không có chi tiết nào bị tự bịa thêm; mọi điểm thiếu đều gắn nhãn `[CẦN LÀM RÕ]`.
-   - [ ] Mỗi quy tắc nghiệp vụ đều có mã `BR-x.y` và mỗi rủi ro đều có mã `R-xx` để các bước sau truy vết trực tiếp.
+### Bước 4: Trích xuất Chuyển trạng thái & Yêu cầu phi chức năng (`NFR-xx`)
+1. **Ma trận Trạng thái (State Transitions):** Vòng đời các thực thể chính (tài khoản, đơn hàng/đặt lịch, phê duyệt đối tác, khuyến mãi, tồn kho...), nêu rõ chuyển đổi hợp lệ và chuyển đổi bị cấm.
+2. **Yêu cầu phi chức năng (`NFR-xx`):** Bảo mật (mã hóa mật khẩu, session timeout, rate limit, chống dò tài khoản, kiểm tra MIME/dung lượng file), hiệu năng, tương thích trình duyệt/UTF-8, giới hạn dịch vụ ngoài.
+
+### Bước 5: Phát hiện Điểm mơ hồ (`AMB-XX`) & Rủi ro sơ bộ (`R-xx`) — Trọng tâm
+Rà soát chủ động các cụm từ mơ hồ (*"tùy trường hợp"*, *"tương tự"*, *"v.v."*), thiếu giá trị biên, thiếu thông báo lỗi, thiếu quy định phân quyền, hoặc lệch giữa văn bản và mockup:
+- **Bảng Điểm Mơ Hồ (`AMB-XX`):**
+  `| Mã | Chủ đề / Vị trí | Câu hỏi cần làm rõ với BA/PO/Dev | Tác động nếu chưa chốt | Mức độ |`
+  - Mức độ: `🔴 High` (chặn thiết kế/sai lệch nghiệp vụ cốt lõi) · `🟡 Medium` (thiếu biên/message) · `🟢 Low` (chi tiết UI phụ).
+- **Bảng Rủi Ro Sơ Bộ (`R-xx`):**
+  `| Mã rủi ro | Mô tả rủi ro | Mức độ (Cao/Trung bình/Thấp) | Hướng kiểm thử / Giảm thiểu |`
+
+### Bước 6: Xuất `docs/SPECIFICATIONS.md` & Tự kiểm tra
+- Lưu toàn bộ kết quả vào `docs/SPECIFICATIONS.md`.
+- **Checklist tự kiểm tra:**
+  - [ ] Mọi con số, giới hạn biên, tên vai trò, thông báo lỗi đều có căn cứ từ tài liệu gốc (Zero Hallucination).
+  - [ ] Mọi chỗ tài liệu thiếu đều được ghi thành `AMB-XX` (`[CẦN LÀM RÕ]`).
+  - [ ] Đủ mã `BR-x.y`, `NFR-xx`, `R-xx` để `/create-test-plan` và `/generate-test-cases` truy vết trực tiếp.
