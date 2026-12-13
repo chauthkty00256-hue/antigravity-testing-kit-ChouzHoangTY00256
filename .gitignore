@@ -5,20 +5,29 @@ Thumbs.db
 *.iml
 .vscode/
 
-# Build & Maven/Java
+# Build, Server & Temp Artifacts
 target/
 build/
 out/
+tomcat.*/
 *.class
 *.log
 logs/
 
-# Test temporary isolated mock data
+# Test temporary isolated mock data & debug files
 target/test-mock-data/
 test-output/
+*_debug.txt
+debug_output.txt
+dom_dump.txt
+page_snapshot.md
+*.tmp
 
-# Node / Python (nếu dự án sau dùng stack khác)
+# Node / Python / Playwright
 node_modules/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+playwright-report/
+test-results/

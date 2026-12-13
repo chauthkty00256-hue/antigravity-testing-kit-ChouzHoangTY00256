@@ -1,5 +1,5 @@
 ---
-description: Sinh nhanh bộ Test Case chi tiết theo từng module (Mode QUICK — 1 lượt) vào docs/TEST_CASES.md theo bảng 10 cột chuẩn SOF309, phủ EP/BVA/DT/ST/EG/SEC, 15 loại Field Validation và Self-Quality Gate.
+description: Sinh nhanh bộ Test Case chi tiết theo từng module (Mode QUICK — 1 lượt) vào docs/TEST_CASES.md theo bảng 10 cột chuẩn, phủ EP/BVA/DT/ST/EG/SEC, 15 loại Field Validation, Self-Quality Gate 6 tiêu chí và đồng bộ testcase.md.
 skills:
   - rbt-test-case-design
   - test-data-generator
@@ -15,9 +15,9 @@ skills:
 
 ## Các bước thực hiện
 
-### Bước 1: Nạp ngữ cảnh & Kiểm tra mã ID hiện có
-- Đọc `docs/SPECIFICATIONS.md` và `docs/TEST_PLAN.md` (nếu có).
-- Đọc `docs/TEST_CASES.md` (nếu đã tồn tại) để nắm ID `TC_<MODULE>_<XX>` lớn nhất hiện có và bảo toàn các phân hệ đã viết.
+### Bước 1: Nạp ngữ cảnh, Kiểm tra mã ID & Định mức tối thiểu
+- Đọc `docs/SPECIFICATIONS.md` và `docs/TEST_PLAN.md` (nếu có) để nắm nghiệp vụ và **định mức số lượng Test Case tối thiểu** theo công cụ/class/luồng (nếu Project Contract có quy định).
+- Đọc `docs/TEST_CASES.md` (nếu đã tồn tại) để nắm ID `TC_<MODULE>_<XX>` lớn nhất hiện có và bảo toàn các phân hệ đã viết; đọc `testcase.md` ở thư mục gốc (nếu dự án có sẵn) để nắm cấu trúc cột và quy ước ID gốc.
 - Nếu phát hiện yêu cầu của module quá mơ hồ (`AMB-XX` mức `🔴 High` chưa chốt) → thông báo rõ và đề xuất chuyển sang `/generate-test-cases-rbt`.
 
 ### Bước 2: Thiết kế kịch bản đa kỹ thuật & Field-Level Validation
@@ -29,10 +29,16 @@ Với module mục tiêu, sinh đủ các nhóm ca:
 5. **Security & RBAC (`SEC`)**: Guest, truy cập chéo vai trò, cô lập dữ liệu chi nhánh/tenant, rate limit, chống dò tài khoản, file giả MIME.
 6. **Giả thuyết lỗi (`🔶`)**: Đánh dấu `🔶` sau ID cho các ca kiểm tra rủi ro `R-xx`.
 
-### Bước 3: Chạy Self-Quality Gate 5 tiêu chí & Ghi `docs/TEST_CASES.md`
-- Kiểm tra đủ 5 tiêu chí: (1) Unique TC ID, (2) Steps ↔ Expected rõ ràng, (3) Concrete Test Data (0 placeholder), (4) Field-Level Coverage, (5) Traceability 100% `BR/NFR/R-xx` & gắn đúng `P · Kỹ thuật · Tầng`.
+### Bước 3: Chạy Self-Quality Gate 6 tiêu chí, Ghi `docs/TEST_CASES.md` & Đồng bộ `testcase.md`
+- Kiểm tra đủ **6 tiêu chí Self-Quality Gate**:
+  1. Unique TC ID (khớp quy ước dự án).
+  2. Steps ↔ Expected rõ ràng, kiểm chứng được.
+  3. Concrete & Regex-Safe Test Data (0 placeholder, khớp regex/max-length).
+  4. Field-Level Coverage.
+  5. Traceability 100% `BR/NFR/R-xx` & gắn đúng `P · Kỹ thuật · Tầng`.
+  6. **Scope & Quota Coverage:** Phủ đủ mọi class/endpoint/luồng trong phạm vi và đạt/vượt định mức tối thiểu (Unit, API/Servlet, `smoke`, UI từng luồng) nếu dự án có quy định.
 - Ghi/cập nhật vào `docs/TEST_CASES.md` đúng **bảng 10 cột chuẩn** (kèm Header, Bảng cách đọc, Bảng dữ liệu nền nếu tạo mới).
-- Nếu dự án có sẵn file `testcase.md` ở thư mục gốc (theo khung 3 phần **JUnit 5 | TestNG | Selenium**), đồng bộ đầy đủ các ca tự động sang `testcase.md` và cập nhật bảng tổng hợp bảo vệ 4 cột theo `.agent/rules/test_artifacts_format.md`.
+- Nếu dự án có sẵn file `testcase.md` ở thư mục gốc, **đồng bộ đầy đủ các ca sang `testcase.md`** (giữ nguyên khung cột và quy ước ID gốc của `testcase.md`) và cập nhật **Bảng Tổng Hợp 4 cột** theo `.agent/rules/test_artifacts_format.md`.
 
-### Bước 4: Báo cáo độ phủ & Truy vết
-- Trả về tóm tắt: Tổng số ca vừa sinh, `Positive / Negative`, `P1 / P2 / P3`, phân bổ tầng (`Unit / Integ / API / UI / Manual`), xác nhận độ phủ `BR/NFR/R-xx` và kết quả Self-Quality Gate.
+### Bước 4: Báo cáo độ phủ, Định mức & Truy vết
+- Trả về tóm tắt: Tổng số ca vừa sinh, `Positive / Negative`, `P1 / P2 / P3`, phân bổ tầng (`Unit / Integ / API / UI / Manual`), đối chiếu với định mức tối thiểu (nếu có), xác nhận độ phủ `BR/NFR/R-xx` và kết quả Self-Quality Gate 6/6.

@@ -29,6 +29,6 @@
 ## 2. Checklist Scenarios Chuyên Sâu & Phi Chức Năng (Áp dụng chọn lọc theo rủi ro)
 1. **Race Condition & Double Submit:** Bấm liên tiếp nút Lưu/Đặt/Thanh toán 2 lần; 2 người cùng đặt cùng 1 slot/tài nguyên giới hạn tồn kho tại cùng thời điểm.
 2. **Session & Auth Resilience:** Hết hạn phiên (session timeout) giữa chừng khi đang điền form; truy cập lại trang bảo vệ sau `/logout`; ngăn Session Fixation & Open Redirect (`?redirect=//evil.com`).
-3. **RBAC & Tenant Isolation:** Guest, truy cập chéo vai trò (Customer → Staff/Manager/Admin), Manager chi nhánh A sửa/xóa bản ghi chi nhánh B (`CoSoID=1` vs `CoSoID=2`).
-4. **Localization & UTF-8:** Tên/ghi chú tiếng Việt đầy đủ dấu (`Nguyễn Thị Thanh Trúc`, `Sân Cầu lông VIP 01`) hiển thị không lỗi font trên cả UI, DB và báo cáo Excel.
+3. **RBAC & Tenant Isolation:** Guest, truy cập chéo vai trò (Customer/Student → Staff/Manager/Admin), người quản lý Chi nhánh A/Tenant A sửa/xóa bản ghi Chi nhánh B/Tenant B (`TenantID=1` vs `TenantID=2`).
+4. **Localization & UTF-8:** Tên/ghi chú tiếng Việt đầy đủ dấu (`Nguyễn Thị Thanh Trúc`, `Sách Lập Trình Java Nâng Cao`) hiển thị không lỗi font trên cả UI, DB và báo cáo Excel.
 5. **Keyboard Accessibility (A11y):** Điều hướng `Tab`, gửi form bằng `Enter`, đóng modal bằng `Esc` trên các form chính.
